@@ -1,9 +1,26 @@
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import JsonLd from "@/components/JsonLd";
+import Link from "next/link";
+import type { Metadata } from "next";
+import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Privacy Policy — 100% Browser-Only Storage",
+  description:
+    "Inchi Tape stores your body measurements exclusively in your browser's localStorage with zero login, zero tracking database, and DPDP-aligned local control.",
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   return (
     <main className="min-h-screen bg-paper text-ink">
+      <JsonLd
+        data={buildBreadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Privacy Policy", path: "/privacy" },
+        ])}
+      />
       <Nav />
       <article className="mx-auto max-w-3xl px-5 py-16">
         <p className="font-mono text-xs font-bold tracking-[.2em] text-neutral-500">
@@ -25,9 +42,9 @@ export default function PrivacyPage() {
         <h2 className="mt-8 text-xl font-extrabold">2. Clear or Export Anytime</h2>
         <p className="mt-3 leading-7 text-neutral-600">
           You can export your measurements as JSON or delete presets directly inside the{" "}
-          <a href="/profile" className="font-bold text-ink underline">
+          <Link href="/profile" className="font-bold text-ink underline">
             Measurement Studio
-          </a>{" "}
+          </Link>{" "}
           at any time.
         </p>
       </article>

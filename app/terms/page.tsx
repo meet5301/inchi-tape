@@ -1,9 +1,25 @@
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import JsonLd from "@/components/JsonLd";
+import type { Metadata } from "next";
+import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Terms of Service — Fit Guidance & Partner Terms",
+  description:
+    "Terms of Service for Inchi Tape clothing size converter, universal measurement profiles, and fashion brand widget integrations.",
+  path: "/terms",
+});
 
 export default function TermsPage() {
   return (
     <main className="min-h-screen bg-paper text-ink">
+      <JsonLd
+        data={buildBreadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Terms of Service", path: "/terms" },
+        ])}
+      />
       <Nav />
       <article className="mx-auto max-w-3xl px-5 py-16">
         <p className="font-mono text-xs font-bold tracking-[.2em] text-neutral-500">

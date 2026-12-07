@@ -1,7 +1,15 @@
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import LiveBrandTranslator from "@/components/LiveBrandTranslator";
+import JsonLd from "@/components/JsonLd";
 import Link from "next/link";
+import type { Metadata } from "next";
+import {
+  buildFaqSchema,
+  buildHowToSchema,
+  buildPageMetadata,
+  buildWebAppSchema,
+} from "@/lib/seo";
 import {
   ArrowUpRight,
   Check,
@@ -17,21 +25,35 @@ import {
   Users,
 } from "lucide-react";
 
-const BRAND_STRIP = [
-  "ZARA",
-  "H&M",
-  "NIKE",
-  "ADIDAS",
-  "RALPH LAUREN",
-  "MARKS & SPENCER",
-  "UNIQLO",
-  "MANGO",
-  "LEVI'S",
-  "SNITCH",
-  "FABINDIA",
-  "MANYAVAR",
-  "ALLEN SOLLY",
-  "BIBA",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Inchi Tape — Universal Clothing Size Profile & Size Chart Converter India",
+  description:
+    "Measure once, shop every brand with confidence. Inchi Tape decodes your exact clothing size across 28 Indian & global brands—Zara, H&M, Nike, Uniqlo, Snitch, Bewakoof, Fabindia, Manyavar & Biba—100% free in your browser.",
+  path: "/",
+  keywords: [
+    "Inchi Tape size converter",
+    "universal clothing size profile India",
+    "clothing size translator",
+    "brand size comparison India",
+    "kurta size chart India",
+  ],
+});
+
+const BRAND_STRIP: Array<{ label: string; slug: string }> = [
+  { label: "ZARA", slug: "zara" },
+  { label: "H&M", slug: "hm" },
+  { label: "NIKE", slug: "nike" },
+  { label: "ADIDAS", slug: "adidas" },
+  { label: "RALPH LAUREN", slug: "ralph-lauren" },
+  { label: "MARKS & SPENCER", slug: "marks-spencer" },
+  { label: "UNIQLO", slug: "uniqlo" },
+  { label: "MANGO", slug: "mango" },
+  { label: "LEVI'S", slug: "levis" },
+  { label: "SNITCH", slug: "snitch" },
+  { label: "FABINDIA", slug: "fabindia" },
+  { label: "MANYAVAR", slug: "manyavar" },
+  { label: "ALLEN SOLLY", slug: "allen-solly" },
+  { label: "BIBA", slug: "biba" },
 ];
 
 const PAIN_STATS = [
@@ -49,7 +71,7 @@ const PAIN_STATS = [
   },
 ];
 
-const FAQS = [
+const FAQS: Array<[string, string]> = [
   [
     "Why am I a Medium at Zara, Small at Bewakoof, and Large in another brand?",
     "Brands grade garments using completely different blocks—European slim cuts, relaxed Indian D2C boxy cuts, or non-stretch ethnic weaves. A tag letter like 'M' has no universal standard in India. Inchi Tape ignores the label letter and matches your actual inches against each brand's true garment chart.",
@@ -75,6 +97,13 @@ const FAQS = [
 export default function Home() {
   return (
     <main className="min-h-screen bg-paper text-ink">
+      <JsonLd
+        data={[
+          buildWebAppSchema("/"),
+          buildHowToSchema(),
+          buildFaqSchema(FAQS),
+        ]}
+      />
       <Nav />
 
       {/* HERO */}
@@ -253,11 +282,20 @@ export default function Home() {
           </p>
           <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-4 text-lg font-extrabold tracking-tight text-neutral-400 md:text-xl">
             {BRAND_STRIP.map((b) => (
-              <span key={b} className="transition hover:text-ink">
-                {b}
-              </span>
+              <Link
+                key={b.slug}
+                href={`/size-chart/${b.slug}`}
+                className="transition hover:text-ink"
+              >
+                {b.label}
+              </Link>
             ))}
           </div>
+          <p className="mt-5 text-center text-xs font-semibold text-neutral-500">
+            <Link href="/size-chart" className="underline decoration-tape decoration-2 underline-offset-4 hover:text-ink">
+              View all 28 brand size charts in inches &amp; cm →
+            </Link>
+          </p>
         </div>
       </section>
 

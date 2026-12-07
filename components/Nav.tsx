@@ -10,6 +10,7 @@ import { SizeProfile } from "@/lib/sizing";
 const NAV_LINKS = [
   { href: "/#how", label: "How it works" },
   { href: "/checker", label: "Size Decoder" },
+  { href: "/size-chart", label: "Brand Charts" },
   { href: "/brands", label: "For Brands" },
   { href: "/dashboard", label: "Chart Studio" },
 ];
@@ -45,7 +46,7 @@ export default function Nav() {
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-8 text-sm font-semibold md:flex">
+        <nav aria-label="Main navigation" className="hidden items-center gap-8 text-sm font-semibold md:flex">
           {NAV_LINKS.map((item) => {
             const active = pathname === item.href;
             return (

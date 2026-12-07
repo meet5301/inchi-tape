@@ -40,6 +40,11 @@ export default function Footer() {
               </Link>
             </li>
             <li>
+              <Link href="/size-chart" className="hover:text-ink">
+                28 Brand Size Charts
+              </Link>
+            </li>
+            <li>
               <Link href="/#how" className="hover:text-ink">
                 How It Works
               </Link>
